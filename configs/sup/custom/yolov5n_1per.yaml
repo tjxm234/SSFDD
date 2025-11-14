@@ -1,0 +1,57 @@
+
+# Parameters
+project: 'sup_runs'
+name: 'yolov5n_crowdhuman_1_percent'
+adam: False
+epochs: 100
+weights: 'best.pt'
+prune_finetune: False
+linear_lr: True
+cache: True # Requires large memory
+hyp:
+  lr0: 0.01
+  lrf: 0.01
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  scale: 0.9
+  translate: 0.1
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.1
+  warmup_epochs: 0
+  no_aug_epochs: 0
+
+Model:
+  depth_multiple: 0.33  # model depth multiple
+  width_multiple: 0.25  # layer channel multiple
+  Backbone: 
+    name: 'YoloV5'
+    activation: 'SiLU'
+  Neck: 
+    name: 'YoloV5' 
+    in_channels: [256, 512, 1024]
+    out_channels: [256, 512, 1024]
+    activation: 'SiLU'
+  Head: 
+    name: 'YoloV5'
+    activation: 'SiLU'
+  anchors: [[10,13, 16,30, 33,23],[30,61, 62,45, 59,119],[116,90, 156,198, 373,326]]  # P5/32]
+Loss:
+  type: 'ComputeLoss'
+  cls: 0.3
+  obj: 0.7
+  box: 0.05
+  anchor_t: 4.0
+
+Dataset:
+  data_name: 'fish'
+  train: data/train_1_percent.txt  
+  val: data/val.txt  
+  test: data/test.txt
+  nc: 5  # number of classes
+  np: 0 # number of keypoints
+  names: ['BA','BG','BR','HF','P']
+  img_size: 128
+  batch_size: 16
+  workers: 8

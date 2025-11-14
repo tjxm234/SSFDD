@@ -1,0 +1,10 @@
+# dataset path
+train: dataset_crowdhuman/images/train
+val: dataset_crowdhuman/images/val
+test: dataset_crowdhuman/images/test
+
+# number of classes
+nc: 2
+
+# class names
+names: ['head', 'person']
